@@ -1,0 +1,14 @@
+[Unit]
+Description=Home Pulse thermostat API
+After=network.target
+
+[Service]
+Type=exec
+User=@PI_USER@
+WorkingDirectory=/home/@PI_USER@/homepulse-backend
+ExecStart=/home/@PI_USER@/homepulse-backend/venv/bin/python -u /home/@PI_USER@/homepulse-backend/app.py
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
